@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felipe Favre Andres Denita — Juegos</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0f0f13;
+      color: #e8e8f0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      border-bottom: 2px solid #2563eb;
+      padding: 48px 60px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .dev-names {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    header h1 span { color: #3b82f6; }
+    .header-desc {
+      margin-top: 16px;
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #3b82f6;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, #1e3a5f, transparent);
+    }
+
+    /* ── GAME CARD ── */
+    .game-card {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 32px;
+      align-items: center;
+      background: #16161f;
+      border: 1px solid #1e2030;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .game-card:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    /* Info side */
+    .game-info { display: flex; flex-direction: column; gap: 14px; }
+    .game-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #3b82f6;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 4px;
+      padding: 3px 10px;
+      width: fit-content;
+    }
+    .game-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .game-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+    .game-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .meta-badge {
+      font-size: 12px;
+      color: #64748b;
+      background: #1e2030;
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    /* Download button */
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+      box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+      width: fit-content;
+      margin-top: 4px;
+    }
+    .download-btn:hover {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.45);
+      transform: translateY(-1px);
+    }
+    .download-btn:active { transform: translateY(1px); }
+    .download-btn svg { flex-shrink: 0; }
+
+    /* Screenshot side */
+    .game-screenshot {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e2030;
+      background: #0d0d14;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .game-screenshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Placeholder cuando no hay imagen */
+    .screenshot-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: #334155;
+    }
+    .screenshot-placeholder svg { opacity: 0.4; }
+    .screenshot-placeholder span { font-size: 12px; letter-spacing: 1px; }
+    .screenshot-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(37,99,235,0.06), transparent);
+      pointer-events: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #1e2030;
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+      color: #334155;
+      letter-spacing: 1px;
+    }
+    footer span { color: #3b82f6; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      header { padding: 32px 20px 28px; }
+      header h1 { font-size: 28px; }
+      .game-card { grid-template-columns: 1fr; }
+      .game-screenshot { aspect-ratio: 16/9; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header>
+  <div class="header-inner">
+    <p class="dev-names">Felipe Favre Andres Denita</p>
+    <h1>Mis <span>Juegos</span></h1>
+    <p class="header-desc">
+      Hola
+    </p>
+  </div>
+</header>
+
+<!-- ════════════ JUEGOS ════════════ -->
+<main>
+  <p class="section-title">Mis juegos</p>
+
+  <!-- ── JUEGO 1: Buscaminas ── -->
+  <div class="game-card">
+    <div class="game-info">
+      <span class="game-tag">Puzzle</span>
+      <h2 class="game-title">Buscaminas</h2>
+      <p class="game-desc">
+        El clásico buscaminas reinventado con efecto de explosión, partículas,
+        temas de color, estadísticas y múltiples niveles de dificultad.
+        Desarrollado en Python con Pygame.
+      </p>
+      <div class="game-meta">
+        <span class="meta-badge">🪟 Windows</span>
+        <span class="meta-badge">🐍 Python / Pygame</span>
+        <span class="meta-badge">🆓 Gratis</span>
+      </div>
+      <a class="download-btn" href="juegos/buscaminas.zip" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Descargar
+      </a>
+    </div>
+    <div class="game-screenshot">
+      <!-- Reemplazá src con la imagen real del juego -->
+      <img src="img/buscaminas.png" alt="Captura Buscaminas"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="screenshot-placeholder" style="display:none">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>foto de juego</span>
+      </div>
+      <div class="screenshot-overlay"></div>
+    </div>
+  </div>
+
+  <!-- ── JUEGO 2: Solitario ── -->
+  <div class="game-card">
+    <div class="game-info">
+      <span class="game-tag">Cartas</span>
+      <h2 class="game-title">Solitario</h2>
+      <p class="game-desc">
+        El clásico Solitario Klondike con animaciones fluidas, arrastrar y soltar cartas,
+        y una espectacular animación de victoria con cartas volando por la pantalla.
+        Desarrollado en Python con Pygame.
+      </p>
+      <div class="game-meta">
+        <span class="meta-badge">🪟 Windows</span>
+        <span class="meta-badge">🃏 Cartas</span>
+        <span class="meta-badge">🆓 Gratis</span>
+      </div>
+      <a class="download-btn" href="juegos/solitario.zip" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Descargar
+      </a>
+    </div>
+    <div class="game-screenshot">
+      <img src="img/solitario.png" alt="Captura Solitario"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="screenshot-placeholder" style="display:none">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>foto de juego</span>
+      </div>
+      <div class="screenshot-overlay"></div>
+    </div>
+  </div>
+
+  <!-- ── JUEGO 3: Ajedrez ── -->
+  <div class="game-card">
+    <div class="game-info">
+      <span class="game-tag">Estrategia</span>
+      <h2 class="game-title">Ajedrez</h2>
+      <p class="game-desc">
+        Ajedrez completo con todas las reglas: enroque, captura al paso, promoción de peones
+        y detección de jaque mate. Jugá contra otro jugador en el mismo teclado.
+        Desarrollado en Python con Pygame.
+      </p>
+      <div class="game-meta">
+        <span class="meta-badge">🪟 Windows</span>
+        <span class="meta-badge">♟️ 2 jugadores</span>
+        <span class="meta-badge">🆓 Gratis</span>
+      </div>
+      <a class="download-btn" href="juegos/ajedrez.zip" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Descargar
+      </a>
+    </div>
+    <div class="game-screenshot">
+      <img src="img/ajedrez.png" alt="Captura Ajedrez"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="screenshot-placeholder" style="display:none">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>foto de juego</span>
+      </div>
+      <div class="screenshot-overlay"></div>
+    </div>
+  </div>
+
+  <!-- ── JUEGO 4: Rompecabezas ── -->
+  <div class="game-card">
+    <div class="game-info">
+      <span class="game-tag">Puzzle</span>
+      <h2 class="game-title">Rompecabezas</h2>
+      <p class="game-desc">
+        Rompecabezas moderno con imágenes reales de paisajes. Arrastrá las piezas
+        jigsaw para armar la imagen completa. 4 dificultades (3×3 hasta 6×6),
+        sonidos, estadísticas y confeti al ganar.
+        Desarrollado en Python con Pygame.
+      </p>
+      <div class="game-meta">
+        <span class="meta-badge">🪟 Windows</span>
+        <span class="meta-badge">🧩 Jigsaw</span>
+        <span class="meta-badge">🆓 Gratis</span>
+      </div>
+      <a class="download-btn" href="juegos/rompecabezas.zip" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Descargar
+      </a>
+    </div>
+    <div class="game-screenshot">
+      <img src="img/rompecabezas.png" alt="Captura Rompecabezas"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="screenshot-placeholder" style="display:none">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>foto de juego</span>
+      </div>
+      <div class="screenshot-overlay"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  © 2026 <span>Felipe Favre Andres Denita</span> — Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
